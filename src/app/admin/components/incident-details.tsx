@@ -39,15 +39,16 @@ export default function IncidentDetails({ incident, onDispatch }: IncidentDetail
   };
 
   return (
-    <ScrollArea className="h-full bg-background">
+    <div className="h-full flex flex-col bg-background">
+       <CardHeader className="pt-4 pb-2 border-b">
+        <CardTitle className="capitalize text-xl">{incident.type} Incident</CardTitle>
+        <CardDescription>ID: {incident.id}</CardDescription>
+      </CardHeader>
+      <ScrollArea className="flex-1">
       <div className="p-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="capitalize text-xl">{incident.type} Incident</CardTitle>
-            <CardDescription>ID: {incident.id}</CardDescription>
-          </CardHeader>
-          {incident.mediaUrl && (
-            <CardContent>
+        {incident.mediaUrl && (
+          <Card>
+            <CardContent className="p-2">
               <div className="aspect-video overflow-hidden rounded-md border">
                 <Image
                   src={incident.mediaUrl[0]}
@@ -59,8 +60,8 @@ export default function IncidentDetails({ incident, onDispatch }: IncidentDetail
                 />
               </div>
             </CardContent>
-          )}
-        </Card>
+          </Card>
+        )}
 
         <Card className="mt-4">
           <CardHeader>
@@ -129,5 +130,6 @@ export default function IncidentDetails({ incident, onDispatch }: IncidentDetail
         </div>
       </div>
     </ScrollArea>
+    </div>
   );
 }

@@ -23,33 +23,27 @@ export default function AdminPage() {
 
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-4rem)]">
-        <ResizablePanelGroup direction="horizontal" className="flex-1">
-          <ResizablePanel defaultSize={65} minSize={40}>
-            <div className="flex flex-col h-full">
-              <div className="p-4 border-b">
-                <h1 className="text-2xl font-bold tracking-tight">Command Center</h1>
-                <p className="text-muted-foreground">Live incident monitoring and response dashboard.</p>
-              </div>
-              <ResizablePanelGroup direction="vertical">
-                <ResizablePanel defaultSize={60} minSize={30}>
-                    <IncidentMap selectedIncident={selectedIncident} incidents={incidents} />
-                </ResizablePanel>
-                <ResizableHandle withHandle />
-                <ResizablePanel defaultSize={40} minSize={30}>
-                    <IncidentList
-                      incidents={incidents}
-                      selectedIncident={selectedIncident}
-                      onSelectIncident={setSelectedIncident}
-                    />
-                </ResizablePanel>
-              </ResizablePanelGroup>
-            </div>
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={35} minSize={30}>
-              <IncidentDetails incident={selectedIncident} onDispatch={handleDispatch} />
-          </ResizablePanel>
-        </ResizablePanelGroup>
+      <div className="p-4 border-b bg-background">
+        <h1 className="text-2xl font-bold tracking-tight">Command Center</h1>
+        <p className="text-muted-foreground">Live incident monitoring and response dashboard.</p>
+      </div>
+      <ResizablePanelGroup direction="horizontal" className="flex-1 bg-muted/40">
+        <ResizablePanel defaultSize={25} minSize={20} maxSize={40}>
+          <IncidentList
+            incidents={incidents}
+            selectedIncident={selectedIncident}
+            onSelectIncident={setSelectedIncident}
+          />
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={45} minSize={30}>
+          <IncidentMap selectedIncident={selectedIncident} incidents={incidents} />
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={30} minSize={25} maxSize={45}>
+            <IncidentDetails incident={selectedIncident} onDispatch={handleDispatch} />
+        </ResizablePanel>
+      </ResizablePanelGroup>
     </main>
   );
 }
