@@ -1,6 +1,5 @@
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import Header from '@/components/header';
 import { HelpCircle } from 'lucide-react';
 
 const faqs = [
@@ -36,9 +35,7 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header userRole="User" />
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <HelpCircle className="mx-auto h-12 w-12 text-primary" />
           <h1 className="mt-4 text-4xl font-bold tracking-tight">Frequently Asked Questions</h1>
@@ -56,7 +53,6 @@ export default function FaqPage() {
             ))}
           </Accordion>
         </div>
-      </main>
-    </div>
+      </div>
   );
 }

@@ -29,7 +29,7 @@ export default function DashboardLayout({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                   <SidebarMenuButton href="/faq" tooltip="FAQ">
+                   <SidebarMenuButton href="/dashboard/faq" tooltip="FAQ">
                     <HelpCircle />
                     <span>FAQ</span>
                   </SidebarMenuButton>
