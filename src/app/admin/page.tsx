@@ -10,13 +10,17 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/componen
 import { collection, onSnapshot, doc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
+import { mockIncidents } from '@/lib/mock-data';
 
 export default function AdminPage() {
-  const [incidents, setIncidents] = useState<Incident[]>([]);
+  const [incidents, setIncidents] = useState<Incident[]>(mockIncidents);
   const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
+    // For prototype purposes, we are using mock data.
+    // The Firestore listener is commented out but can be re-enabled.
+    /*
     const unsubscribe = onSnapshot(collection(db, 'incidents'), (snapshot) => {
       const incidentsData = snapshot.docs.map(doc => {
         const data = doc.data();
@@ -39,9 +43,32 @@ export default function AdminPage() {
     });
 
     return () => unsubscribe();
-  }, [selectedIncident]);
+    */
+
+    if (!selectedIncident && incidents.length > 0) {
+      const sortedIncidents = [...incidents].sort((a, b) => (b.timestamp as Date).getTime() - (a.timestamp as Date).getTime());
+      setIncidents(sortedIncidents);
+      setSelectedIncident(sortedIncidents[0]);
+    }
+
+  }, [selectedIncident, incidents]);
 
   const handleDispatch = async (incidentId: string) => {
+    // This function will now update the state for the prototype
+    setIncidents(prevIncidents => 
+      prevIncidents.map(inc => 
+        inc.id === incidentId ? { ...inc, status: 'dispatched' } : inc
+      )
+    );
+    setSelectedIncident(prev => prev && prev.id === incidentId ? { ...prev, status: 'dispatched' } : prev);
+    
+    toast({
+      title: 'Dispatched!',
+      description: `A team has been dispatched to incident ${incidentId}.`,
+    });
+
+    // The Firestore update logic is commented out but can be re-enabled
+    /*
     const incidentRef = doc(db, 'incidents', incidentId);
     try {
       await updateDoc(incidentRef, {
@@ -59,6 +86,7 @@ export default function AdminPage() {
         description: 'Could not update the incident status.',
       });
     }
+    */
   };
   
   const handleSelectIncident = (incident: Incident) => {
