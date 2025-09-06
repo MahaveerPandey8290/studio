@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -47,9 +48,11 @@ export function UserNav({ userRole }: UserNavProps) {
               Dashboard
             </DropdownMenuItem>
           </Link>
-          <DropdownMenuItem>
-            Settings
-          </DropdownMenuItem>
+          <Link href={user.role === 'User' ? '/dashboard/settings' : '#'}>
+             <DropdownMenuItem disabled={user.role !== 'User'}>
+                Settings
+             </DropdownMenuItem>
+          </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <Link href="/">

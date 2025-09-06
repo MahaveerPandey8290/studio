@@ -1,6 +1,7 @@
 
 import { ReportIncidentForm } from './components/report-incident-form';
 import { MyReports } from './components/my-reports';
+import Chatbot from './components/chatbot';
 
 export default function DashboardPage() {
   return (
@@ -16,6 +17,9 @@ export default function DashboardPage() {
         <div className="lg:col-span-3">
           <MyReports />
         </div>
+      </div>
+      <div className="fixed bottom-4 right-4">
+        <Chatbot />
       </div>
     </div>
   );

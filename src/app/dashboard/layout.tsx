@@ -1,7 +1,7 @@
 
 import Header from '@/components/header';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Home, Users, Radio } from 'lucide-react';
+import { Home, Users, Radio, MessageSquare, Settings, HelpCircle } from 'lucide-react';
 
 export default function DashboardLayout({
   children,
@@ -29,9 +29,21 @@ export default function DashboardLayout({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
+                   <SidebarMenuButton href="/faq" tooltip="FAQ">
+                    <HelpCircle />
+                    <span>FAQ</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
                   <SidebarMenuButton href="#" tooltip="Drone Control (Coming Soon)" disabled>
                     <Radio />
                     <span>Drone Control</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton href="/dashboard/settings" tooltip="Settings">
+                    <Settings />
+                    <span>Settings</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
