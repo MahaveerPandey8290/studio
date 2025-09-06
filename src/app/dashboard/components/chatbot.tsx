@@ -9,8 +9,14 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Bot, Loader2, MessageSquare, Send, User, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { askChatbot, type ChatMessage } from '@/ai/flows/chatbot';
+import { askChatbot } from '@/ai/flows/chatbot';
 import { cn } from '@/lib/utils';
+
+// Re-defining the type here as it can no longer be exported from the flow
+type ChatMessage = {
+  role: 'user' | 'model';
+  content: string;
+};
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +55,7 @@ export default function Chatbot() {
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="primary"
+          variant="default"
           size="icon"
           className="rounded-full w-16 h-16 shadow-lg"
         >

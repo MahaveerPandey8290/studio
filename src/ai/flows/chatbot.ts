@@ -11,20 +11,19 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const ChatMessageSchema = z.object({
+const ChatMessageSchema = z.object({
   role: z.enum(['user', 'model']),
   content: z.string(),
 });
-export type ChatMessage = z.infer<typeof ChatMessageSchema>;
 
 const ChatbotInputSchema = z.object({
   history: z.array(ChatMessageSchema).describe('The chat history.'),
-  question: z.string().describe('The user\'s latest question.'),
+  question: z.string().describe("The user's latest question."),
 });
 export type ChatbotInput = z.infer<typeof ChatbotInputSchema>;
 
 const ChatbotOutputSchema = z.object({
-  answer: z.string().describe('The chatbot\'s answer.'),
+  answer: z.string().describe("The chatbot's answer."),
 });
 export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;
 
