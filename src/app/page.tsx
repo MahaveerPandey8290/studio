@@ -15,7 +15,7 @@ export default function Home() {
             <Link href="/dashboard">User Portal</Link>
           </Button>
           <Button asChild>
-            <Link href="/admin">Admin Login</Link>
+            <Link href="/login">Admin Login</Link>
           </Button>
         </div>
       </header>
@@ -56,7 +56,7 @@ export default function Home() {
               <div className="relative mx-auto max-w-7xl">
                 <div className="aspect-video overflow-hidden rounded-2xl shadow-2xl">
                   <Image
-                    src="https://picsum.photos/seed/command-center/1280/720"
+                    src="https://picsum.photos/seed/drishti/1280/720"
                     alt="Drishti Command Dashboard"
                     width={1280}
                     height={720}
