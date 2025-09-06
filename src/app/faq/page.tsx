@@ -10,7 +10,11 @@ const faqs = [
   },
   {
     question: 'How do I report an incident?',
-    answer: 'From the user dashboard, you can use the "Report a New Incident" form. Provide a description of what you are observing, and attach a photo or video if possible. Our AI will automatically classify your report and forward it to the command center.',
+    answer: 'From the user dashboard, you can use the "Report a New Incident" form. Provide a description of what you are observing, a precise location, and attach a photo or video if possible. Our AI will automatically classify your report and forward it to the command center.',
+  },
+  {
+    question: 'What types of incidents can I report?',
+    answer: 'You can report various types of incidents, primarily classified as "Medical", "Police", "Fire", or "Other". When you submit a report, our AI analyzes the content to help categorize it, ensuring it gets to the right response team quickly.',
   },
   {
     question: 'What happens after I submit a report?',
@@ -21,8 +25,12 @@ const faqs = [
     answer: 'If you are looking for a missing person, go to the "Lost & Found" page. You can upload a recent photo of the person, and our AI will use face-matching technology to scan live camera feeds from across the event to find them.',
   },
   {
+    question: 'What is Drone Control?',
+    answer: 'Drone Control is a planned future feature that will allow authorized administrators to deploy and manage autonomous drones. These drones will provide live video feeds for situational awareness, especially in areas that are difficult for personnel to access, further enhancing event safety.',
+  },
+  {
     question: 'Is my data secure?',
-    answer: 'Yes, we take data privacy and security very seriously. All data is handled securely, and the Firebase App Configuration object is a public configuration, meaning it is safe to use as security and access are enforced by our backend Security Rules and Firebase App Check.',
+    answer: 'Yes, we take data privacy and security very seriously. All data is handled securely. Your personal information is used only for account management, and incident reports are only visible to authorized command center personnel for response purposes.',
   },
 ];
 
@@ -40,7 +48,7 @@ export default function FaqPage() {
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-lg">{faq.question}</AccordionTrigger>
+                <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground">
                   {faq.answer}
                 </AccordionContent>
