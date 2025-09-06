@@ -1,24 +1,68 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Incident } from '@/lib/types';
-import { mockIncidents } from '@/lib/mock-data';
 import IncidentList from './components/incident-list';
 import IncidentDetails from './components/incident-details';
 import IncidentMap from './components/incident-map';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import { collection, onSnapshot, doc, updateDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AdminPage() {
-  const [incidents, setIncidents] = useState<Incident[]>(mockIncidents);
-  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(incidents[0] || null);
+  const [incidents, setIncidents] = useState<Incident[]>([]);
+  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(collection(db, 'incidents'), (snapshot) => {
+      const incidentsData = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          timestamp: data.timestamp.toDate(),
+        } as Incident;
+      });
+      const sortedIncidents = incidentsData.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+      setIncidents(sortedIncidents);
+
+      if (!selectedIncident && sortedIncidents.length > 0) {
+        setSelectedIncident(sortedIncidents[0]);
+      } else if (selectedIncident) {
+        // update selected incident with latest data
+        const updatedSelected = sortedIncidents.find(inc => inc.id === selectedIncident.id);
+        setSelectedIncident(updatedSelected || null);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [selectedIncident]);
+
+  const handleDispatch = async (incidentId: string) => {
+    const incidentRef = doc(db, 'incidents', incidentId);
+    try {
+      await updateDoc(incidentRef, {
+        status: 'dispatched',
+      });
+      toast({
+        title: 'Dispatched!',
+        description: `A team has been dispatched to incident ${incidentId}.`,
+      });
+    } catch (error) {
+      console.error('Error dispatching incident: ', error);
+      toast({
+        variant: 'destructive',
+        title: 'Dispatch Failed',
+        description: 'Could not update the incident status.',
+      });
+    }
+  };
   
-  const handleDispatch = (incidentId: string) => {
-    setIncidents(prevIncidents =>
-      prevIncidents.map(inc =>
-        inc.id === incidentId ? { ...inc, status: 'dispatched' } : inc
-      )
-    );
-    setSelectedIncident(prev => prev && prev.id === incidentId ? { ...prev, status: 'dispatched' } : prev);
+  const handleSelectIncident = (incident: Incident) => {
+    setSelectedIncident(incident);
   };
 
   return (
@@ -32,7 +76,7 @@ export default function AdminPage() {
           <IncidentList
             incidents={incidents}
             selectedIncident={selectedIncident}
-            onSelectIncident={setSelectedIncident}
+            onSelectIncident={handleSelectIncident}
           />
         </ResizablePanel>
         <ResizableHandle withHandle />

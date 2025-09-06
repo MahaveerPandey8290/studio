@@ -1,11 +1,12 @@
+
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { mockIncidents } from '@/lib/mock-data';
 import type { Incident } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { Flame, HeartPulse, Shield, AlertTriangle, Siren } from 'lucide-react';
+import { Timestamp } from 'firebase/firestore';
 
 type IncidentListProps = {
   incidents: Incident[];
@@ -28,6 +29,14 @@ const statusStyles: { [key in Incident['status']]: string } = {
 };
 
 export default function IncidentList({ incidents, selectedIncident, onSelectIncident }: IncidentListProps) {
+  
+  const getTimestamp = (timestamp: Date | Timestamp) => {
+    if (timestamp instanceof Timestamp) {
+      return timestamp.toDate();
+    }
+    return timestamp;
+  }
+
   return (
     <div className="h-full flex flex-col bg-background">
       <CardHeader className="pt-4 pb-2 border-b">
@@ -60,7 +69,7 @@ export default function IncidentList({ incidents, selectedIncident, onSelectInci
                       <div className="flex justify-between items-center">
                         <p className="font-semibold capitalize">{incident.type} Incident</p>
                         <p className="text-xs text-muted-foreground">
-                          {formatDistanceToNow(incident.timestamp, { addSuffix: true })}
+                          {formatDistanceToNow(getTimestamp(incident.timestamp), { addSuffix: true })}
                         </p>
                       </div>
                       <p className="text-sm text-muted-foreground truncate">{incident.description}</p>

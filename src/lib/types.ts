@@ -1,3 +1,6 @@
+
+import type { Timestamp } from 'firebase/firestore';
+
 export type User = {
   uid: string;
   name: string;
@@ -16,7 +19,7 @@ export type Incident = {
     address: string;
   };
   status: 'new' | 'in-progress' | 'resolved' | 'dispatched';
-  timestamp: Date;
+  timestamp: Date | Timestamp;
   reportedBy: string; // User UID
   mediaUrl?: string[];
   assignedTo?: string; // EmergencyService ID

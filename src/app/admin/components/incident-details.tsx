@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -9,6 +10,7 @@ import { AlertTriangle, Bot, Calendar, MapPin, Send, Siren, User } from 'lucide-
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { Timestamp } from 'firebase/firestore';
 
 type IncidentDetailsProps = {
   incident: Incident | null;
@@ -32,11 +34,14 @@ export default function IncidentDetails({ incident, onDispatch }: IncidentDetail
 
   const handleDispatch = () => {
     onDispatch(incident.id);
-    toast({
-      title: 'Dispatched!',
-      description: `A team has been dispatched to the ${incident.type} incident.`,
-    });
   };
+  
+  const getTimestamp = () => {
+    if (incident.timestamp instanceof Timestamp) {
+      return incident.timestamp.toDate();
+    }
+    return incident.timestamp as Date;
+  }
 
   return (
     <div className="h-full flex flex-col bg-background">
@@ -75,7 +80,7 @@ export default function IncidentDetails({ incident, onDispatch }: IncidentDetail
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
               <Calendar className="h-4 w-4" />
-              <span>{format(incident.timestamp, 'MMM d, yyyy, h:mm a')}</span>
+              <span>{format(getTimestamp(), 'MMM d, yyyy, h:mm a')}</span>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
               <User className="h-4 w-4" />
