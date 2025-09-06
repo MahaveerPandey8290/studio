@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/classify-incident-type.ts';
+import '@/ai/flows/detect-anomalies-in-media.ts';
+import '@/ai/flows/summarize-incident-details.ts';
