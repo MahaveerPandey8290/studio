@@ -8,7 +8,7 @@ import Logo from '@/components/logo';
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between z-10">
         <Logo />
         <div className="flex items-center gap-4">
           <Button variant="ghost" asChild>
@@ -20,12 +20,12 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-grow">
-        <section className="relative py-20 md:py-32">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 top-0 h-full w-full bg-background [mask-image:radial-gradient(100%_100%_at_top,white,transparent)]"
-          />
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="relative py-20 md:py-32 overflow-hidden">
+           <div className="absolute top-0 left-0 w-full h-full bg-background z-[-1] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,white,transparent)]">
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+              <div className="absolute h-full w-full bg-[radial-gradient(#4a4a4a_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_60%,transparent_100%)]"></div>
+          </div>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
             <div className="bg-accent/20 text-accent-foreground inline-flex items-center rounded-full px-4 py-1 text-sm font-medium mb-6">
               <Bot className="w-4 h-4 mr-2" />
               AI-Powered Incident Response
@@ -80,7 +80,7 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card>
+              <Card className="reveal">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <Video className="w-8 h-8 text-primary" />
@@ -93,7 +93,7 @@ export default function Home() {
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="reveal" style={{ animationDelay: '200ms' }}>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <Bot className="w-8 h-8 text-primary" />
@@ -106,7 +106,7 @@ export default function Home() {
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="reveal" style={{ animationDelay: '400ms' }}>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <ShieldCheck className="w-8 h-8 text-primary" />
