@@ -10,19 +10,19 @@ export const useScroll = () => {
 
 export const ScrollProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
-    const revealElements = document.querySelectorAll('.reveal');
+    const revealElements = document.querySelectorAll('.reveal') as NodeListOf<HTMLElement>;
     
     const revealOnScroll = () => {
       const windowHeight = window.innerHeight;
       revealElements.forEach(el => {
         const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 100) {
+        if (elementTop < windowHeight - 50) { // adjusted threshold
           el.classList.add('visible');
         }
       });
     };
 
-    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('scroll', revealOnScroll, { passive: true });
     revealOnScroll(); 
 
     return () => {
