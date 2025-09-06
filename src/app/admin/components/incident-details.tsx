@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,13 +8,16 @@ import { format } from 'date-fns';
 import { AlertTriangle, Bot, Calendar, MapPin, Send, Siren, User } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-// import { summarizeIncidentDetails, detectAnomaliesInMedia } from '@/ai/flows';
+import { useToast } from '@/hooks/use-toast';
 
 type IncidentDetailsProps = {
   incident: Incident | null;
+  onDispatch: (incidentId: string) => void;
 };
 
-export default function IncidentDetails({ incident }: IncidentDetailsProps) {
+export default function IncidentDetails({ incident, onDispatch }: IncidentDetailsProps) {
+  const { toast } = useToast();
+
   if (!incident) {
     return (
       <div className="flex h-full items-center justify-center bg-background">
@@ -25,9 +30,13 @@ export default function IncidentDetails({ incident }: IncidentDetailsProps) {
     );
   }
 
-  // In a real app, these would be called on-demand or when an incident is created/selected.
-  // const summary = await summarizeIncidentDetails({ ... });
-  // const anomalies = await detectAnomaliesInMedia({ ... });
+  const handleDispatch = () => {
+    onDispatch(incident.id);
+    toast({
+      title: 'Dispatched!',
+      description: `A team has been dispatched to the ${incident.type} incident.`,
+    });
+  };
 
   return (
     <ScrollArea className="h-full bg-background">
@@ -108,7 +117,12 @@ export default function IncidentDetails({ incident }: IncidentDetailsProps) {
         </Card>
         
         <div className="mt-6">
-          <Button size="lg" className="w-full" disabled={incident.status === 'dispatched' || incident.status === 'resolved'}>
+          <Button
+            size="lg"
+            className="w-full"
+            disabled={incident.status === 'dispatched' || incident.status === 'resolved'}
+            onClick={handleDispatch}
+          >
             <Send className="mr-2 h-5 w-5" />
             Dispatch {incident.type === 'other' ? 'Team' : incident.type.charAt(0).toUpperCase() + incident.type.slice(1)}
           </Button>

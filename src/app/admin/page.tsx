@@ -9,7 +9,17 @@ import IncidentMap from './components/incident-map';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 
 export default function AdminPage() {
-  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(mockIncidents[0]);
+  const [incidents, setIncidents] = useState<Incident[]>(mockIncidents);
+  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(incidents[0] || null);
+  
+  const handleDispatch = (incidentId: string) => {
+    setIncidents(prevIncidents =>
+      prevIncidents.map(inc =>
+        inc.id === incidentId ? { ...inc, status: 'dispatched' } : inc
+      )
+    );
+    setSelectedIncident(prev => prev && prev.id === incidentId ? { ...prev, status: 'dispatched' } : prev);
+  };
 
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-4rem)]">
@@ -22,12 +32,12 @@ export default function AdminPage() {
               </div>
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={60} minSize={30}>
-                    <IncidentMap selectedIncident={selectedIncident} incidents={mockIncidents} />
+                    <IncidentMap selectedIncident={selectedIncident} incidents={incidents} />
                 </ResizablePanel>
                 <ResizableHandle withHandle />
                 <ResizablePanel defaultSize={40} minSize={30}>
                     <IncidentList
-                      incidents={mockIncidents}
+                      incidents={incidents}
                       selectedIncident={selectedIncident}
                       onSelectIncident={setSelectedIncident}
                     />
@@ -37,7 +47,7 @@ export default function AdminPage() {
           </ResizablePanel>
           <ResizableHandle withHandle />
           <ResizablePanel defaultSize={35} minSize={30}>
-              <IncidentDetails incident={selectedIncident} />
+              <IncidentDetails incident={selectedIncident} onDispatch={handleDispatch} />
           </ResizablePanel>
         </ResizablePanelGroup>
     </main>

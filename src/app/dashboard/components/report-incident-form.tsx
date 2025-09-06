@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { FileUp, Send } from 'lucide-react';
-// import { classifyIncidentType } from '@/ai/flows/classify-incident-type';
+import { classifyIncidentType } from '@/ai/flows/classify-incident-type';
 
 const formSchema = z.object({
   description: z.string().min(10, {
@@ -29,29 +29,40 @@ export function ReportIncidentForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real application, you would handle file uploads to Firebase Storage
-    // and then call the AI flow with the report text and media URLs.
-    console.log(values);
+  const fileToDataUri = (file: File) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
 
-    // Example of how you might call the Genkit AI flow
-    /*
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    let imageUrl: string | undefined;
+    if (values.image && values.image[0]) {
+      imageUrl = await fileToDataUri(values.image[0]) as string;
+    }
+
     try {
       const classification = await classifyIncidentType({
         textReport: values.description,
-        // imageUrl: uploadedImageUrl,
-        // videoUrl: uploadedVideoUrl,
+        imageUrl: imageUrl,
       });
       console.log('AI Classification:', classification);
+      toast({
+        title: 'Report Submitted!',
+        description: `Your report has been classified as a "${classification.incidentType}" incident. The command center is reviewing it.`,
+      });
     } catch (error) {
       console.error('Error classifying incident:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error Submitting Report',
+        description: 'There was an error classifying your incident. Please try again.',
+      });
     }
-    */
 
-    toast({
-      title: 'Report Submitted!',
-      description: 'Thank you for your report. It is now being reviewed by the command center.',
-    });
     form.reset();
   }
 
@@ -87,13 +98,19 @@ export function ReportIncidentForm() {
               <FormField
                 control={form.control}
                 name="image"
-                render={({ field }) => (
+                render={({ field: { onChange, value, ...rest } }) => (
                   <FormItem>
                     <FormLabel>Upload Image</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <FileUp className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input type="file" accept="image/*" className="pl-10" {...field} />
+                        <Input 
+                          type="file" 
+                          accept="image/*" 
+                          className="pl-10" 
+                          onChange={(e) => onChange(e.target.files)}
+                          {...rest}
+                        />
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -103,13 +120,19 @@ export function ReportIncidentForm() {
               <FormField
                 control={form.control}
                 name="video"
-                render={({ field }) => (
+                render={({ field: { onChange, value, ...rest } }) => (
                   <FormItem>
                     <FormLabel>Upload Video</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <FileUp className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input type="file" accept="video/*" className="pl-10" {...field} />
+                        <Input 
+                          type="file" 
+                          accept="video/*" 
+                          className="pl-10" 
+                          onChange={(e) => onChange(e.target.files)}
+                          {...rest} 
+                        />
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -117,9 +140,13 @@ export function ReportIncidentForm() {
                 )}
               />
             </div>
-            <Button type="submit" className="w-full">
-              <Send className="mr-2 h-4 w-4" />
-              Submit Report
+            <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+              {form.formState.isSubmitting ? 'Submitting...' : (
+                <>
+                  <Send className="mr-2 h-4 w-4" />
+                  Submit Report
+                </>
+              )}
             </Button>
           </form>
         </Form>
