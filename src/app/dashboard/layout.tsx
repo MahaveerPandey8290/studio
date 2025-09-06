@@ -1,7 +1,7 @@
 
 import Header from '@/components/header';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Home, Users, Radio, MessageSquare, Settings, HelpCircle } from 'lucide-react';
+import { Home, Users, Radio, HelpCircle, Settings } from 'lucide-react';
 
 export default function DashboardLayout({
   children,
